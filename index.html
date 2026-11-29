@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0706">
+<title>KŌRI — суши-бар</title>
+<meta name="description" content="KŌRI — суши, роллы и японская кухня. 25 лет любви к Японии.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0706;--lacquer:#15100e;--card:#120d0c;--red:#c8202c;--glow:#ff6a3d;--paper:#efe6d8;--mute:#a89d92;--line:#2d211e;--script:'Marck Script',cursive}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 15px/1.7 Montserrat,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+.script{font-family:var(--script);font-weight:400;text-transform:none;letter-spacing:0}
+
+/* header */
+header{position:absolute;inset:0 0 auto;z-index:10;height:88px}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:14px;font:500 20px Montserrat;letter-spacing:.2em}
+.brand small{display:block;font:300 10px Montserrat;letter-spacing:.3em;color:var(--mute)}
+.logo{width:44px;height:44px;flex:none}
+.links{display:flex;gap:34px;font-size:14px}.links a{color:#d9cfc2;transition:color .2s}.links a:hover{color:var(--glow)}
+.navright{display:flex;align-items:center;gap:22px}
+.phone{font-size:13px;line-height:1.5;text-align:right;color:#d9cfc2}
+.cart{border:1px solid var(--red);background:transparent;padding:11px 20px;border-radius:40px;font-size:13px;transition:.2s}
+.cart:hover{background:var(--red)}.count{margin-left:8px;color:var(--glow)}.cart:hover .count{color:#fff}
+
+/* hero */
+.hero{position:relative;min-height:min(100vh,860px);display:flex;align-items:center;overflow:hidden;background:var(--ink)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--ink) 4%,#0a0706d9 38%,#0a070620 70%),linear-gradient(0deg,var(--ink) 0,transparent 30%),linear-gradient(180deg,#0a0706 0,transparent 22%)}
+.enso{position:absolute;z-index:1;right:-6%;top:-14%;width:min(66vw,780px);opacity:.9;pointer-events:none;mix-blend-mode:screen}
+.enso circle{stroke-dasharray:1800;stroke-dashoffset:1800;animation:draw 2.4s .3s cubic-bezier(.6,.1,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:260}}
+.petals{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.petal{position:absolute;top:-30px;width:12px;height:9px;background:#e8486a;border-radius:80% 0 80% 0;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg)}}
+.hero-body{position:relative;z-index:3;padding:130px 0 90px;width:100%}
+.years-tag{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+.years-tag b{font:300 78px/1 Montserrat;color:var(--paper)}
+.years-tag span{border-left:1px solid var(--red);padding-left:16px;font-size:13px;color:var(--mute);max-width:150px;line-height:1.4}
+.hero h1{margin:0;font:300 clamp(46px,7.4vw,108px)/.98 Montserrat;text-transform:uppercase;letter-spacing:-.02em}
+.hero h1 .script{display:block;color:var(--red);font-size:1.18em;margin-top:.08em;text-shadow:0 0 40px #c8202c66;transform:rotate(-3deg);transform-origin:left}
+.hero p{max-width:400px;color:#cfc5b9;margin:28px 0 36px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:26px}
+.btn{display:inline-block;padding:16px 38px;border-radius:40px;background:var(--red);color:#fff;font-weight:500;font-size:14px;border:1px solid var(--red);transition:.25s}
+.btn:hover{background:var(--glow);border-color:var(--glow);box-shadow:0 0 30px #ff6a3d66}
+.btn.ghost{background:transparent;border-color:#ffffff55}.btn.ghost:hover{background:#ffffff14;box-shadow:none;border-color:#fff}
+.side{position:absolute;z-index:3;right:28px;bottom:90px;writing-mode:vertical-rl;font-size:13px;letter-spacing:.4em;color:#d9cfc2;opacity:.7}
+
+/* benefits */
+.benefits{background:var(--lacquer);border-block:1px solid var(--line)}
+.benefit-row{display:grid;grid-template-columns:repeat(4,1fr)}
+.benefit{display:flex;align-items:center;gap:16px;padding:30px 22px;border-right:1px solid var(--line)}
+.benefit:first-child{padding-left:0}.benefit:last-child{border:0}
+.benefit svg{width:38px;height:38px;flex:none;stroke:var(--red);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.benefit strong{display:block;font-weight:500;font-size:14px;line-height:1.3}.benefit small{font-size:12px;color:var(--mute)}
+
+/* titles */
+.section{padding:120px 0 100px;position:relative}
+.title{font:400 clamp(60px,9vw,120px)/1 var(--script);margin:0;color:var(--paper)}
+.title:after{content:"";display:block;width:min(260px,50%);height:10px;margin-top:6px;background:var(--red);border-radius:50%;transform:rotate(-1.5deg) scaleY(.5);filter:blur(.4px);opacity:.9}
+.section-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:44px}
+.lead{max-width:340px;color:var(--mute);font-size:14px;margin:0 0 10px}
+
+/* menu */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+.filter{background:transparent;border:1px solid #4a3a35;border-radius:40px;padding:10px 22px;font-size:13px;color:#d9cfc2;transition:.2s}
+.filter:hover{border-color:var(--red)}.filter.active{background:var(--red);border-color:var(--red);color:#fff}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,box-shadow .3s}
+.dish:hover{border-color:#7a2a2a;box-shadow:0 18px 50px -20px #c8202c88}
+.dish-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0d0908}
+.dish-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.dish:hover img{transform:scale(1.05)}
+.tag{position:absolute;top:14px;left:14px;background:#0a0706cc;border:1px solid var(--red);border-radius:30px;padding:4px 13px;font-size:12px}
+.dish-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.dish-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.dish h3{margin:0;font:500 18px/1.3 Montserrat}
+.price{color:var(--glow);font-weight:500;white-space:nowrap}
+.dish p{margin:8px 0 18px;font-size:13px;color:var(--mute);line-height:1.6;flex:1}
+.dish-bottom{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute)}
+.add{border:1px solid var(--red);background:transparent;border-radius:30px;padding:8px 18px;font-size:13px;transition:.2s}.add:hover{background:var(--red);color:#fff}
+.menu-note{font-size:12px;color:#6f655c;text-align:center;margin:36px 0 0}
+
+/* about */
+.about{background:var(--lacquer);padding:110px 0;position:relative;overflow:hidden}
+.about-ring{position:absolute;left:-180px;bottom:-260px;width:620px;opacity:.5;pointer-events:none}
+.about-grid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
+.photos{position:relative;height:540px}
+.photos img{position:absolute;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.p1{left:0;top:0;width:68%;height:72%;object-position:62% center}.p2{right:0;bottom:0;width:56%;height:56%;box-shadow:0 0 0 10px var(--lacquer)}
+.since{display:flex;align-items:baseline;gap:14px;margin:0 0 10px;color:var(--mute);font-size:14px}
+.since b{font:300 clamp(70px,9vw,120px)/1 Montserrat;color:var(--paper)}.since b i{font-style:normal;color:var(--red)}
+.about-copy .title{font-size:clamp(48px,6vw,80px);margin-bottom:26px}
+.about-copy p{color:#cfc5b9;max-width:460px}.about-copy .btn{margin-top:18px}
+
+/* statement */
+.statement{padding:130px 0;text-align:center;position:relative}
+.statement h2{margin:0 auto;max-width:900px;font:300 clamp(30px,4.6vw,58px)/1.25 Montserrat}
+.statement h2 .script{color:var(--red);font-size:1.3em;display:inline-block;transform:rotate(-2deg)}
+
+/* visit */
+.visit{padding:0 0 110px}
+.visit-card{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;background:linear-gradient(135deg,#2a0d0f,#120a09 70%);border:1px solid #4a1d1f;border-radius:28px;padding:64px}
+.visit .title{font-size:clamp(52px,7vw,92px)}
+.visit-card p{color:#cfc5b9;margin:26px 0 30px;max-width:380px}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.detail small{display:block;color:var(--glow);font-size:12px;margin-bottom:6px}.detail strong{font-weight:500;font-size:15px;line-height:1.6}
+
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:12px;color:var(--mute)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.foot .brand{color:var(--paper)}
+.footlinks{display:flex;gap:26px}.footlinks a:hover{color:var(--glow)}
+
+/* cart */
+.overlay{display:none;position:fixed;inset:0;background:#000b;z-index:40;justify-content:flex-end}.overlay.open{display:flex}
+.cart-panel{width:min(430px,100%);height:100%;background:var(--lacquer);border-left:1px solid #4a1d1f;padding:28px;display:flex;flex-direction:column}
+.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}
+.cart-head h2{font:400 44px var(--script);margin:0}.close{border:0;background:none;font-size:32px;line-height:1}
+.cart-items{flex:1;overflow:auto;padding:12px 0}
+.cart-item{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cart-item small{display:block;color:var(--mute);margin-top:4px}
+.qty{display:flex;align-items:center;gap:10px}.qty button{width:28px;height:28px;border:1px solid #5a3a36;background:transparent;border-radius:50%}.qty button:hover{background:var(--red);border-color:var(--red)}
+.cart-total{border-top:1px solid var(--line);padding-top:18px}.total-row{display:flex;justify-content:space-between;font-weight:500;margin-bottom:16px}
+.checkout{width:100%;padding:15px;border:0;border-radius:40px;background:var(--red);color:#fff;font-weight:500}
+.checkout-note{text-align:center;color:var(--mute);font-size:12px;margin:12px 0 0}
+.toast{position:fixed;z-index:60;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--paper);color:#111;padding:13px 24px;border-radius:40px;font-size:13px;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:980px){.links{display:none}.menu-grid{grid-template-columns:repeat(2,1fr)}.about-grid,.visit-card{grid-template-columns:1fr}.photos{height:440px}.visit-card{padding:44px 32px}.benefit-row{grid-template-columns:1fr 1fr}.benefit:nth-child(2){border-right:0}.benefit:nth-child(-n+2){border-bottom:1px solid var(--line)}.benefit:nth-child(3){padding-left:0}}
+@media(max-width:640px){.wrap{width:calc(100% - 32px)}header{height:72px}.phone{display:none}.brand{font-size:17px}.logo{width:38px;height:38px}
+.hero{min-height:760px;align-items:flex-end}.hero-img{object-position:68% 20%;height:62%}.hero:before{background:linear-gradient(0deg,var(--ink) 34%,#0a0706c0 55%,transparent 80%),linear-gradient(180deg,#0a0706 0,transparent 18%)}
+.enso{width:120vw;right:-40%;top:-6%}.hero-body{padding:0 0 56px}.years-tag b{font-size:56px}.side{display:none}.hero p{margin:20px 0 28px}
+.section{padding:80px 0 70px}.section-top{display:block}.lead{margin-top:18px}.menu-grid{grid-template-columns:1fr}.about{padding:80px 0}.photos{height:380px}.statement{padding:90px 0}.details{gap:22px}.foot{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.petals{display:none}.enso circle{animation:none;stroke-dashoffset:260}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#top" aria-label="KŌRI — на главную"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#c8202c" stroke-width="1.6"/><path d="M15 12v24M15 24l19-12M23 20l12 16" fill="none" stroke="#efe6d8" stroke-width="2.7" stroke-linecap="round"/></svg><span>KŌRI<small>суши-бар</small></span></a>
+<nav class="links" aria-label="Разделы"><a href="#menu">Меню</a><a href="#about">О баре</a><a href="#visit">Контакты</a></nav>
+<div class="navright"><div class="phone">+7 (000) 000-00-00<br>Ежедневно 12:00–23:00</div><button class="cart" id="openCart">Корзина<span class="count" id="count">0</span></button></div>
+</div></header>
+
+<main id="top">
+<section class="hero">
+<img class="hero-img" src="kori-hero-sushi.jpg" alt="Роллы с лососем и угрём на чёрном камне, красный бумажный фонарь и ветка сакуры">
+<svg class="enso" viewBox="0 0 600 600" aria-hidden="true"><defs><filter id="brush" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="22"/></filter></defs><circle cx="300" cy="300" r="240" fill="none" stroke="#c8202c" stroke-width="46" stroke-linecap="round" filter="url(#brush)" transform="rotate(-70 300 300)"/></svg>
+<div class="petals" id="petals" aria-hidden="true"></div>
+<div class="wrap hero-body">
+<div class="years-tag"><b>25</b><span>лет безупречной репутации</span></div>
+<h1>Попробуй Японию<span class="script">на вкус</span></h1>
+<p>Свежая рыба, тёплый рис и внимание к каждой детали. Классические роллы и авторские сочетания — в баре и с доставкой.</p>
+<div class="cta"><a class="btn" href="#menu">Выбрать блюда</a><a class="btn ghost" href="#about">О баре</a></div>
+</div>
+<div class="side" aria-hidden="true">寿司 · KŌRI · SUSHI BAR</div>
+</section>
+
+<div class="benefits"><div class="wrap benefit-row">
+<div class="benefit"><svg viewBox="0 0 40 40"><path d="M6 24c4-9 14-12 28-8-4 8-14 12-28 8zM6 24L3 30M14 21v7M34 16l3-4"/></svg><div><strong>Свежие ингредиенты</strong><small>Поставки каждый день</small></div></div>
+<div class="benefit"><svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="13"/><path d="M12 22h16M20 9c-3-3-3-6 0-7M26 11c-2-2-1-5 1-6"/></svg><div><strong>Готовим при вас</strong><small>Каждый заказ — с нуля</small></div></div>
+<div class="benefit"><svg viewBox="0 0 40 40"><rect x="5" y="8" width="13" height="10" rx="3"/><rect x="22" y="8" width="13" height="10" rx="3"/><rect x="5" y="22" width="13" height="10" rx="3"/><rect x="22" y="22" width="13" height="10" rx="3"/></svg><div><strong>Более 100 блюд</strong><small>От классики до авторских</small></div></div>
+<div class="benefit"><svg viewBox="0 0 40 40"><circle cx="9" cy="29" r="5"/><circle cx="31" cy="29" r="5"/><path d="M9 29l6-12h9l7 12M15 17l-2-4h-4M24 17l3-6"/></svg><div><strong>Быстрая доставка</strong><small>Бережно упакуем и привезём</small></div></div>
+</div></div>
+
+<section class="section" id="menu"><div class="wrap">
+<div class="section-top"><h2 class="title">Наше меню</h2><p class="lead">Любимая классика и новые сочетания. Выбирайте и добавляйте в корзину — мы приготовим сразу после заказа.</p></div>
+<div class="filters" id="filters" role="group" aria-label="Категории меню"><button class="filter active" data-filter="all">Всё меню</button><button class="filter" data-filter="rolls">Роллы</button><button class="filter" data-filter="noodles">Лапша и супы</button><button class="filter" data-filter="snacks">Закуски</button><button class="filter" data-filter="sweet">Десерты и напитки</button></div>
+<div class="menu-grid" id="menuGrid"></div>
+<p class="menu-note">Цены указаны в рублях. KŌRI — вымышленный ресторанный концепт для портфолио.</p>
+</div></section>
+
+<section class="about" id="about">
+<svg class="about-ring" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="240" fill="none" stroke="#c8202c" stroke-width="40" stroke-linecap="round" stroke-dasharray="1300 300" filter="url(#brush)" transform="rotate(30 300 300)"/></svg>
+<div class="wrap about-grid">
+<div class="photos"><img class="p1" src="kori-hero-sushi.jpg" alt="Суши, имбирь и васаби на тёмном столе" loading="lazy"><img class="p2" src="tonkotsu-ramen.jpg" alt="Рамен тонкоцу с яйцом и ломтиками свинины" loading="lazy"></div>
+<div class="about-copy"><div class="since">работаем с <b>20<i>01</i></b> года</div>
+<h2 class="title">О нашем баре</h2>
+<p>KŌRI — это тёмное дерево, тёплый свет красных фонарей и кухня, где ничего не делается наспех. Мы бережно относимся к продукту и соединяем японские традиции с современными сочетаниями.</p>
+<p>Приходите на обед, разделите сет с друзьями или устройте вечер без повода.</p>
+<a class="btn" href="#visit">Как нас найти</a></div>
+</div></section>
+
+<section class="statement"><div class="wrap"><h2>Не просто ужин, а маленькое путешествие. <span class="script">Почувствуй Японию</span> в каждом кусочке.</h2></div></section>
+
+<section class="visit" id="visit"><div class="wrap"><div class="visit-card">
+<div><h2 class="title">Ждём вас</h2><p>Загляните на обед, проведите вечер в тёплой атмосфере или заберите любимое блюдо с собой.</p><button class="btn" id="book" type="button">Забронировать стол</button></div>
+<div class="details"><div class="detail"><small>Адрес</small><strong>ул. Сакуры, 18<br>Москва</strong></div><div class="detail"><small>Часы работы</small><strong>Ежедневно<br>12:00–23:00</strong></div><div class="detail"><small>Телефон</small><strong>+7 (000) 000-00-00</strong></div><div class="detail"><small>Соцсети</small><strong>@kori.asian</strong></div></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap foot"><a class="brand" href="#top"><span>KŌRI</span></a><div>© 2026 KŌRI · Концепт для портфолио</div><div class="footlinks"><a href="#menu">Меню</a><a href="#about">О баре</a><a href="#visit">Контакты</a></div></div></footer>
+
+<div class="overlay" id="overlay" aria-hidden="true"><aside class="cart-panel" role="dialog" aria-modal="true" aria-label="Корзина"><div class="cart-head"><h2>Корзина</h2><button class="close" id="closeCart" aria-label="Закрыть корзину">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-total"><div class="total-row"><span>Итого</span><span id="total">0 ₽</span></div><button class="checkout" id="checkout">Оформить заказ</button><p class="checkout-note">Демонстрационная корзина — заказ не отправляется.</p></div></aside></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const dishes=[
+[1,'rolls','Филадельфия','Лосось, сливочный сыр, огурец, нежный рис',690,'Бестселлер','8 шт. · 280 г','philadelphia-roll'],
+[2,'rolls','Дракон','Угорь, огурец, кунжут, соус унаги',790,'Авторский','8 шт. · 290 г','dragon-roll'],
+[3,'rolls','Ролл с тунцом','Тунец, огурец, микрозелень',760,'Классика','8 шт. · 260 г','tuna-roll'],
+[4,'rolls','Запечённый ролл','Румяная шапочка из морепродуктов и сыра',720,'Горячий','8 шт. · 300 г','baked-roll'],
+[5,'noodles','Рамен тонкоцу','Насыщенный бульон, свинина, яйцо, зелёный лук',720,'Хит','450 г','tonkotsu-ramen'],
+[6,'noodles','Удон с креветками','Пшеничная лапша, овощи, острый соус',690,'Сытно','380 г','udon-shrimp'],
+[7,'noodles','Мисо-суп','Тофу, водоросли вакамэ, лёгкий бульон',290,'Тёплый','250 мл','miso-soup'],
+[8,'snacks','Эдамаме с солью','Молодые соевые бобы, морская соль',290,'Лёгкое','150 г','edamame'],
+[9,'snacks','Салат чука','Водоросли, кунжут, ореховая заправка',350,'Свежее','120 г','seaweed-salad'],
+[10,'sweet','Моти с матчей','Рисовое тесто, крем из японской матчи',390,'Десерт','2 шт. · 90 г','matcha-mochi'],
+[11,'sweet','Чизкейк с ягодами','Нежный сыр, ягодный соус, малина',420,'Десерт','130 г','cheesecake'],
+[12,'sweet','Ягодный лимонад','Ягоды, цитрус, лёд, мята',320,'Освежает','300 мл','yuzu-drink']
+].map(x=>({id:x[0],cat:x[1],name:x[2],desc:x[3],price:x[4],tag:x[5],weight:x[6],img:x[7]}));
+const grid=document.getElementById('menuGrid'),cart={};const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
+function render(filter='all'){grid.innerHTML='';dishes.filter(d=>filter==='all'||d.cat===filter).forEach(d=>{let el=document.createElement('article');el.className='dish';el.innerHTML=`<div class="dish-img"><img loading="lazy" src="${d.img}.jpg" alt="${d.name}"><span class="tag">${d.tag}</span></div><div class="dish-body"><div class="dish-head"><h3>${d.name}</h3><span class="price">${money(d.price)}</span></div><p>${d.desc}</p><div class="dish-bottom"><span>${d.weight}</span><button class="add" data-add="${d.id}">В корзину</button></div></div>`;grid.appendChild(el)})}
+document.getElementById('filters').addEventListener('click',e=>{let b=e.target.closest('[data-filter]');if(!b)return;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render(b.dataset.filter)});
+function update(){let n=Object.values(cart).reduce((a,b)=>a+b,0),sum=0;document.getElementById('count').textContent=n;let box=document.getElementById('cartItems');box.innerHTML='';if(!n)box.innerHTML='<p style="color:var(--mute)">Корзина пуста. Выберите блюдо в меню.</p>';Object.entries(cart).forEach(([id,q])=>{let d=dishes.find(x=>x.id===+id);sum+=d.price*q;let row=document.createElement('div');row.className='cart-item';row.innerHTML=`<div><b>${d.name}</b><small>${money(d.price)} · ${d.weight}</small></div><div class="qty"><button data-qty="${id}" data-d="-1" aria-label="Меньше">−</button><span>${q}</span><button data-qty="${id}" data-d="1" aria-label="Больше">+</button></div>`;box.appendChild(row)});document.getElementById('total').textContent=money(sum);let c=document.getElementById('checkout');c.disabled=!n;c.style.opacity=n?'1':'.5'}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(window._t);window._t=setTimeout(()=>t.classList.remove('show'),2000)}
+grid.addEventListener('click',e=>{let b=e.target.closest('[data-add]');if(!b)return;let id=b.dataset.add;cart[id]=(cart[id]||0)+1;update();toast('Добавлено в корзину')});
+document.getElementById('cartItems').addEventListener('click',e=>{let b=e.target.closest('[data-qty]');if(!b)return;let id=b.dataset.qty;cart[id]=(cart[id]||0)+Number(b.dataset.d);if(cart[id]<=0)delete cart[id];update()});
+const overlay=document.getElementById('overlay');function openCart(){overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}function closeCart(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+document.getElementById('openCart').onclick=openCart;document.getElementById('closeCart').onclick=closeCart;overlay.addEventListener('click',e=>{if(e.target===overlay)closeCart()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+document.getElementById('book').onclick=()=>toast('Демо-сайт: бронирование пока не подключено.');
+document.getElementById('checkout').onclick=()=>toast('Демо-сайт: оформление не подключено.');
+const pt=document.getElementById('petals');for(let i=0;i<14;i++){let p=document.createElement('span');p.className='petal';p.style.left=(35+Math.random()*65)+'%';p.style.setProperty('--dx',(-120-Math.random()*160)+'px');p.style.animationDuration=(9+Math.random()*9)+'s';p.style.animationDelay=(-Math.random()*14)+'s';p.style.transform='scale('+(.7+Math.random()*.8)+')';pt.appendChild(p)}
+render();update();
+</script>
+</body></html>
